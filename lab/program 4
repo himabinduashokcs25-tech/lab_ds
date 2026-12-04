@@ -12,19 +12,16 @@ void insertAtEnd(int val) {
     struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
     newNode->data = val;
     newNode->next = NULL;
-
     if (head == NULL) {
         head = newNode;
         return;
     }
-
     struct Node* temp = head;
     while (temp->next != NULL) {
         temp = temp->next;
     }
     temp->next = newNode;
 }
-
 
 void insertAtFirst(int val) {
     struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
@@ -33,31 +30,29 @@ void insertAtFirst(int val) {
     head = newNode;
 }
 
-
 void insertAtPosition(int val, int pos) {
+    if (pos < 1) {
+        printf("Invalid position!\n");
+        return;
+    }
     if (pos == 1) {
         insertAtFirst(val);
         return;
     }
-
     struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
     newNode->data = val;
-
     struct Node* temp = head;
     for (int i = 1; i < pos - 1 && temp != NULL; i++) {
         temp = temp->next;
     }
-
     if (temp == NULL) {
         printf("Position out of range!\n");
         free(newNode);
         return;
     }
-
     newNode->next = temp->next;
     temp->next = newNode;
 }
-
 
 void deleteFirst() {
     if (head == NULL) {
@@ -79,7 +74,6 @@ void deleteLast() {
         head = NULL;
         return;
     }
-
     struct Node* temp = head;
     while (temp->next->next != NULL) {
         temp = temp->next;
@@ -87,6 +81,7 @@ void deleteLast() {
     free(temp->next);
     temp->next = NULL;
 }
+
 void deleteSpecified(int val) {
     if (head == NULL) {
         printf("List is empty!\n");
@@ -96,22 +91,20 @@ void deleteSpecified(int val) {
         deleteFirst();
         return;
     }
-
     struct Node* temp = head;
     while (temp->next != NULL && temp->next->data != val) {
         temp = temp->next;
     }
-
     if (temp->next == NULL) {
         printf("Element not found!\n");
         return;
     }
-
     struct Node* toDelete = temp->next;
     temp->next = temp->next->next;
     free(toDelete);
 }
 
+void display() {
     if (head == NULL) {
         printf("List is empty!\n");
         return;
@@ -126,33 +119,42 @@ void deleteSpecified(int val) {
 
 int main() {
     int choice, val, pos;
-
     while (1) {
-        printf("\n1. Insert First  2. Insert Pos  3. Insert End\n");
-        printf("4. Delete First  5. Delete Spec 6. Delete Last\n");
-        printf("7. Display       8. Exit\n");
+        printf("\n1. Insert First 2. Insert Pos 3. Insert End\n");
+        printf("4. Delete First 5. Delete Spec 6. Delete Last\n");
+        printf("7. Display 8. Exit\n");
         printf("Enter Choice: ");
         scanf("%d", &choice);
-
         switch (choice) {
             case 1:
-                printf("Enter value: "); scanf("%d", &val);
-                insertAtFirst(val); break;
+                printf("Enter value: ");
+                scanf("%d", &val);
+                insertAtFirst(val);
+                break;
             case 2:
-                printf("Enter value & position: "); scanf("%d %d", &val, &pos);
-                insertAtPosition(val, pos); break;
+                printf("Enter value & position: ");
+                scanf("%d %d", &val, &pos);
+                insertAtPosition(val, pos);
+                break;
             case 3:
-                printf("Enter value: "); scanf("%d", &val);
-                insertAtEnd(val); break;
+                printf("Enter value: ");
+                scanf("%d", &val);
+                insertAtEnd(val);
+                break;
             case 4:
-                deleteFirst(); break;
+                deleteFirst();
+                break;
             case 5:
-                printf("Enter value to delete: "); scanf("%d", &val);
-                deleteSpecified(val); break;
+                printf("Enter value to delete: ");
+                scanf("%d", &val);
+                deleteSpecified(val);
+                break;
             case 6:
-                deleteLast(); break;
+                deleteLast();
+                break;
             case 7:
-                display(); break;
+                display();
+                break;
             case 8:
                 exit(0);
             default:
